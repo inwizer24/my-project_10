@@ -1,0 +1,722 @@
+<html>
+<head>
+   <meta charset="utf-8">
+   <link rel="stylesheet" href="../../style.css">
+    <title>Audiobook</title>
+    
+   
+
+
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .player-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .main-player {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+        
+        .chapter-info {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .chapter-title {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+			color:yellow;
+        }
+        
+        .chapter-description {
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-bottom: 10px;
+			color:yellow;
+        }
+        
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            margin: 15px 0;
+            cursor: pointer;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: yellow;
+            border-radius: 4px;
+            width: 0%;
+            transition: width 0.1s;
+        }
+        
+        .time-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+			color:yellow;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .control-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .control-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+        
+        .play-btn {
+            width: 50px;
+            height: 50px;
+            background: green;
+        }
+        
+        .volume-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .volume-slider {
+            flex: 1;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            outline: none;
+            -webkit-appearance: none;
+        }
+        
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: green;
+            cursor: pointer;
+        }
+        
+        .chapters-list {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            max-height: 500px;
+			color:yellow;
+            overflow-y: auto;
+        }
+        
+        .chapters-list h2 {
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .chapter-item {
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .chapter-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(5px);
+        }
+        
+        .chapter-item.active {
+            background: rgba(255, 255, 0, 0.3);
+            border-left: 4px solid yellow;
+        }
+        
+        .chapter-num {
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .chapter-desc {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 768px) {
+            .player-container {
+                flex-direction: column;
+            }
+            
+            .main-player, .chapters-list {
+                width: 100%;
+            }
+        }
+    </style>
+
+	
+</head>
+<body>
+
+
+
+
+
+
+
+<div id="div_center_onas">
+
+<div id="div_knopki">
+<button class="glow-on-hover" type="button"><a class="a_1" href="../../index.html" >Главная</a></button>
+<button class="glow-on-hover" type="button"><a class="a_1"  href="https://itstep.org/uk">Где научиться делать сайты?</a></button>
+<button class="glow-on-hover" type="button"><a class="a_1" href="../../allbook.html">Список книг</a></button>
+<button class="glow-on-hover" type="button"><a class="a_1" href="../../ohas.html">О нас</a></button>
+</div>
+
+
+<h1><p align="center" style="color: yellow;">AudioBook</p></h1>
+
+
+
+
+
+
+
+
+
+<img src="../../images/искажающие/1.jpg" width="200" id="img_2" class="image-text" style="border-radius: 10%; border: 2px solid yellow;">        
+
+
+<pre><p align="left" style="color: yellow; text-indent: 30px;font-size: 18px;">
+Год выхода: 2018
+Читает Влад Римский
+Серия Искажающие реальность (#1)
+11 часов 13 минут
+
+</p></pre>
+
+
+<div id="div_kniga_right">
+<h3>
+<p align="left" style="color: yellow; text-indent: 30px;margin-right: 20px;">
+Михаил Атаманов «Искажающие реальность». Роман, 2020 год. Читает Влад Римский.
+Случившийся долгожданный Первый Контакт с инопланетной цивилизацией люди откровенно не поняли.
+Как и не поверило наше человечество в то, что отведённое Земле время защиты от вторжения из космоса
+весьма и весьма ограничено.
+Но после Первого Контакта осталась загадочная игра, принесённая пришельцами в наш мир.
+Цели этой игры туманны,
+сервера находятся непонятно где,
+да и принципы работы не поддаются объяснению.</p>
+
+<p align="left" style="color: yellow; text-indent: 30px;margin-right: 20px;margin-top: 40px;">
+Но эта игра набирает обороты, затягивая всё большее количество людей,
+и вскоре трудно уже становится не замечать, что игровые события напрямую влияют на нашу реальность.
+И не только нашу...
+А между тем, пока люди разбираются с этой загадочной игрой,
+таймер обратного отсчёта тикает,
+и совершенно непонятно, что случится, когда срок защиты нашей родной планеты истечёт
+</p>
+</h3>
+
+
+
+
+    <div class="container">
+       
+        
+        <div class="player-container">
+            <div class="main-player">
+                <div class="chapter-info">
+                    <h2 class="chapter-title">Глава 1: Начало пути</h2>
+                    <p class="chapter-description">Главный герой получает загадочное письмо, которое меняет его жизнь.</p>
+                </div>
+                
+                <div class="progress-container" id="progress-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+                
+                <div class="time-info">
+                    <span id="current-time" >0:00</span>
+                    <span id="duration">0:00</span>
+                </div>
+                
+                <div class="controls">
+                    <button class="control-btn" id="prev-btn">⏮</button>
+                    <button class="control-btn play-btn" id="play-btn">▶</button>
+                    <button class="control-btn" id="next-btn">⏭</button>
+                </div>
+                
+                <div class="volume-container">
+                    <span>🔊</span>
+                    <input type="range" class="volume-slider" id="volume-slider" min="0" max="1" step="0.01" value="0.7">
+                </div>
+            </div>
+            
+            <div class="chapters-list">
+                <h2>Список глав</h2>
+                <div id="chapters-container">
+                </div>
+            </div>
+        </div>
+        
+       
+    </div>
+
+    <script>
+        // Данные о главах (в реальном проекте можно загружать с сервера)
+        const chapters = [
+            { title: "Введение. Первый контакт", description: "", audio: "../../книги/Искажающие/book1/00.mp3" },
+            { title: "Сетевой турнир", description: "", audio: "../../книги/Искажающие/book1/01.mp3" },
+            { title: "Отчисленный студент", description: "", audio: "../../книги/Искажающие/book1/02.mp3" },
+            { title: "Товарищи по несчатью", description: "", audio: "a../../книги/Искажающие/book1/03.mp3" },
+            { title: "Подземный купол", description: "", audio: "../../книги/Искажающие/book1/04.mp3" },
+            { title: "Вход в игру", description: "", audio: "../../книги/Искажающие/book1/05.mp3" },
+            { title: "Испытание лабиринтом", description: "", audio: "../../книги/Искажающие/book1/06.mp3" },
+            { title: "Первая ночь", description: "", audio: "../../книги/Искажающие/book1/07.mp3" },
+            { title: "Быстрая смерть", description: "", audio: "../../книги/Искажающие/book1/08.mp3" },
+            { title: "Второй помощник", description: "", audio: "../../книги/Искажающие/book1/09.mp3" },
+			{ title: "Вливание в коллектив", description: "", audio: "../../книги/Искажающие/book1/10.mp3" },
+            { title: "Подготовка к патрулированию", description: "", audio: "../../книги/Искажающие/book1/11.mp3" },
+            { title: "Античный пляж", description: "", audio: "../../книги/Искажающие/book1/12.mp3" },
+            { title: "Первый патруль", description: "", audio: "a../../книги/Искажающие/book1/13.mp3" },
+            { title: "Первое испытание", description: "", audio: "../../книги/Искажающие/book1/14.mp3" },
+            { title: "Новый союзник", description: "", audio: "../../книги/Искажающие/book1/15.mp3" },
+            { title: "Подземный лабиринт", description: "", audio: "../../книги/Искажающие/book1/16.mp3" },
+            { title: "Забытая библиотека", description: "", audio: "../../книги/Искажающие/book1/17.mp3" },
+            { title: "Пророчество", description: "", audio: "../../книги/Искажающие/book1/18.mp3" },
+            { title: "Погоня в тумане", description: "", audio: "../../книги/Искажающие/book1/19.mp3" },
+			{ title: "Начало пути", description: "", audio: "../../книги/Искажающие/book1/20.mp3" },
+            { title: "Встреча с незнакомцем", description: "", audio: "../../книги/Искажающие/book1/21.mp3" },
+            { title: "Старый дом", description: "", audio: "../../книги/Искажающие/book1/22.mp3" },
+            { title: "Тайный знак", description: "", audio: "a../../книги/Искажающие/book1/23.mp3" },
+            { title: "Первое испытание", description: "", audio: "../../книги/Искажающие/book1/24.mp3" },
+            { title: "Новый союзник", description: "", audio: "../../книги/Искажающие/book1/25.mp3" },
+            { title: "Подземный лабиринт", description: "", audio: "../../книги/Искажающие/book1/26.mp3" },
+            { title: "Забытая библиотека", description: "", audio: "../../книги/Искажающие/book1/27.mp3" },
+            { title: "Пророчество", description: "", audio: "../../книги/Искажающие/book1/28.mp3" },
+            { title: "Погоня в тумане", description: "", audio: "../../книги/Искажающие/book1/29.mp3" },
+            { title: "Новый союзник", description: "", audio: "../../книги/Искажающие/book1/30.mp3" },
+            { title: "Подземный лабиринт", description: "", audio: "../../книги/Искажающие/book1/31.mp3" },
+            { title: "Забытая библиотека", description: "", audio: "../../книги/Искажающие/book1/32.mp3" },
+            { title: "Пророчество", description: "", audio: "../../книги/Искажающие/book1/33.mp3" },
+            { title: "Погоня в тумане", description: "", audio: "../../книги/Искажающие/book1/34.mp3" },
+			{ title: "Пророчество", description: "", audio: "../../книги/Искажающие/book1/35.mp3" },
+            { title: "Погоня в тумане", description: "", audio: "../../книги/Искажающие/book1/36.mp3" },
+        ];
+
+       
+
+        const audioPlayer = new Audio();
+        const playBtn = document.getElementById('play-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const progressBar = document.getElementById('progress-bar');
+        const progressContainer = document.getElementById('progress-container');
+        const currentTimeEl = document.getElementById('current-time');
+        const durationEl = document.getElementById('duration');
+        const volumeSlider = document.getElementById('volume-slider');
+        const chapterTitle = document.querySelector('.chapter-title');
+        const chapterDescription = document.querySelector('.chapter-description');
+        const chaptersContainer = document.getElementById('chapters-container');
+
+
+        let currentChapter = 0;
+
+
+        function initPlayer() {
+
+            loadChapter(currentChapter);      
+            renderChaptersList();
+            
+
+            playBtn.addEventListener('click', togglePlay);
+            prevBtn.addEventListener('click', prevChapter);
+            nextBtn.addEventListener('click', nextChapter);
+            progressContainer.addEventListener('click', setProgress);
+            volumeSlider.addEventListener('input', setVolume);
+            
+
+            audioPlayer.addEventListener('timeupdate', updateProgress);
+            audioPlayer.addEventListener('ended', nextChapter);
+            audioPlayer.addEventListener('loadedmetadata', updateDuration);
+        }
+
+
+        function loadChapter(chapterIndex) {
+            currentChapter = chapterIndex;
+            const chapter = chapters[chapterIndex];
+            
+
+            chapterTitle.textContent = `Глава ${chapterIndex + 1}: ${chapter.title}`;
+            chapterDescription.textContent = chapter.description;
+            
+
+            audioPlayer.src = chapter.audio;
+            
+
+            updateActiveChapter();
+            
+
+            if (!audioPlayer.paused) {
+                audioPlayer.play();
+                playBtn.textContent = '⏸';
+            }
+        }
+
+
+        function togglePlay() {
+            if (audioPlayer.paused) {
+                audioPlayer.play();
+                playBtn.textContent = '⏸';
+            } else {
+                audioPlayer.pause();
+                playBtn.textContent = '▶';
+            }
+        }
+
+
+        function prevChapter() {
+            currentChapter--;
+            if (currentChapter < 0) {
+                currentChapter = chapters.length - 1;
+            }
+            loadChapter(currentChapter);
+        }
+
+
+        function nextChapter() {
+            currentChapter++;
+            if (currentChapter >= chapters.length) {
+                currentChapter = 0;
+            }
+            loadChapter(currentChapter);
+        }
+
+
+        function updateProgress() {
+            const { currentTime, duration } = audioPlayer;
+            const progressPercent = (currentTime / duration) * 100;
+            progressBar.style.width = `${progressPercent}%`;
+            
+
+            currentTimeEl.textContent = formatTime(currentTime);
+        }
+
+
+        function setProgress(e) {
+            const width = this.clientWidth;
+            const clickX = e.offsetX;
+            const duration = audioPlayer.duration;
+            
+            audioPlayer.currentTime = (clickX / width) * duration;
+        }
+
+
+        function updateDuration() {
+            durationEl.textContent = formatTime(audioPlayer.duration);
+        }
+
+
+        function setVolume() {
+            audioPlayer.volume = volumeSlider.value;
+        }
+
+        function formatTime(seconds) {
+            let mins = Math.floor(seconds / 60);
+            let secs = Math.floor(seconds % 60);
+            if (secs < 10) secs = '0' + secs;
+            return `${mins}:${secs}`;
+        }
+
+
+        function renderChaptersList() {
+            chaptersContainer.innerHTML = '';
+            
+            chapters.forEach((chapter, index) => {
+                const chapterItem = document.createElement('div');
+                chapterItem.className = `chapter-item ${index === currentChapter ? 'active' : ''}`;
+                chapterItem.innerHTML = `
+                    <span class="chapter-num">Глава ${index + 1}</span>
+                    <div class="chapter-title">${chapter.title}</div>
+                    <div class="chapter-desc">${chapter.description}</div>
+                `;
+                
+                chapterItem.addEventListener('click', () => {
+                    loadChapter(index);
+                    if (audioPlayer.paused) {
+                        audioPlayer.play();
+                        playBtn.textContent = '⏸';
+                    }
+                });
+                
+                chaptersContainer.appendChild(chapterItem);
+            });
+        }
+
+        // Обновление активной главы в списке
+        function updateActiveChapter() {
+            const chapterItems = document.querySelectorAll('.chapter-item');
+            chapterItems.forEach((item, index) => {
+                if (index === currentChapter) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+        }
+
+        // Инициализация при загрузке страницы
+        window.addEventListener('load', initPlayer);
+    </script>
+
+ 
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h2><p  style="color: yellow; text-indent: 30px; float:center;">Следующие серии....</p></h2>
+
+
+
+<div class="product-wrap">
+  <div class="product-item">
+      <img src="../../images/искажающие/2.jpeg" width="200" height="300" >
+    <div class="product-buttons">
+      <a href="" class="button">Слушать</a>
+    </div>
+  </div>
+  <div class="product-title">
+    <a href="">Искажающие реальность часть 2</a>
+     </div>
+</div>
+
+<div class="product-wrap">
+  <div class="product-item">
+      <img src="../../images/искажающие/3.jpeg"  width="200" height="300" >
+    <div class="product-buttons">
+      <a href="" class="button">Слушать</a>
+    </div>
+  </div>
+  <div class="product-title">
+    <a href="">Искажающие реальность часть 3</a>
+     </div>
+</div>
+
+<div class="product-wrap">
+  <div class="product-item">
+      <img src="../../images/искажающие/4.jpeg"  width="200" height="300" >
+    <div class="product-buttons">
+      <a href="" class="button">Слушать</a>
+    </div>
+  </div>
+  <div class="product-title">
+    <a href="">Искажающие реальность часть 4</a>
+     </div>
+</div>
+
+<div class="product-wrap">
+  <div class="product-item">
+      <img src="../../images/искажающие/5.jpeg" width="200" height="300" >
+    <div class="product-buttons">
+      <a href="" class="button">Слушать</a>
+    </div>
+  </div>
+  <div class="product-title">
+    <a href="">Искажающие реальность часть 5</a>
+     </div>
+</div>
+
+
+<div class="product-wrap">
+  <div class="product-item">
+      <img src="../../images/искажающие/6.jpg" width="200" height="300" >
+    <div class="product-buttons">
+      <a href="" class="button">Слушать</a>
+    </div>
+  </div>
+  <div class="product-title">
+    <a href="">Искажающие реальность часть 6</a>
+     </div>
+</div>
+
+
+<div class="product-wrap">
+  <div class="product-item">
+      <img src="../../images/искажающие/7.jpeg" width="200" height="300" >
+    <div class="product-buttons">
+      <a href="" class="button">Слушать</a>
+    </div>
+  </div>
+  <div class="product-title">
+    <a href="">Искажающие реальность часть 7</a>
+     </div>
+</div>
+
+
+<div class="product-wrap">
+  <div class="product-item">
+      <img src="../../images/искажающие/8.jpeg"  width="200" height="300" >
+    <div class="product-buttons">
+      <a href="" class="button">Слушать</a>
+    </div>
+  </div>
+  <div class="product-title">
+    <a href="">Искажающие реальность часть 8</a>
+     </div>
+</div>
+
+
+<div class="product-wrap">
+  <div class="product-item">
+      <img src="../../images/искажающие/9.jpeg" width="200" height="300" >
+    <div class="product-buttons">
+      <a href="" class="button">Слушать</a>
+    </div>
+  </div>
+  <div class="product-title">
+    <a href="">Искажающие реальность часть 9</a>
+     </div>
+</div>
+
+
+<div class="product-wrap">
+  <div class="product-item">
+      <img src="../../images/искажающие/10.jpeg"  width="200" height="300" >
+    <div class="product-buttons">
+      <a href="" class="button">Слушать</a>
+    </div>
+  </div>
+  <div class="product-title">
+    <a href="">Искажающие реальность часть 10</a>
+     </div>
+</div>
+
+
+<div class="product-wrap">
+  <div class="product-item">
+      <img src="../../images/искажающие/11.jpeg" width="200" height="300" >
+    <div class="product-buttons">
+      <a href="" class="button">Слушать</a>
+    </div>
+  </div>
+  <div class="product-title">
+    <a href="">Искажающие реальность часть 11</a>
+     </div>
+</div>
+
+
+<div class="product-wrap">
+  <div class="product-item">
+      <img src="../../images/искажающие/12.jpg" width="200" height="300" >
+    <div class="product-buttons">
+      <a href="" class="button">Слушать</a>
+    </div>
+  </div>
+  <div class="product-title">
+    <a href="">Искажающие реальность часть 12</a>
+     </div>
+</div>
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+</body>
+</html>
